@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft World | Ikrom</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101710;
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: #17291a;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #4caf32;
+}
+
+.logo {
+  color: #7ee64c;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #7ee64c;
+}
+
+/* HERO */
+.hero {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.7)),
+    url("./minecraft.jpg") center/cover no-repeat;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 75px);
+  color: #8cf052;
+  text-shadow: 4px 4px 5px #000;
+}
+
+.hero p {
+  font-size: 19px;
+  margin: 22px 0;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  background: #59b938;
+  color: white;
+  padding: 15px 30px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #367f25;
+  transform: scale(1.06);
+}
+
+/* UMUMIY SECTION */
+section {
+  padding: 75px 8%;
+}
+
+.title {
+  text-align: center;
+  color: #83e94e;
+  font-size: 35px;
+  margin-bottom: 40px;
+}
+
+.description {
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+  color: #c5d3c0;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+/* STATISTICS */
+.statistics {
+  background: #19291a;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat {
+  text-align: center;
+  background: #263b26;
+  padding: 30px 15px;
+  border: 1px solid #477b3b;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.stat:hover {
+  transform: translateY(-8px);
+  background: #304b2d;
+}
+
+.stat h3 {
+  color: #85ed50;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.stat p {
+  color: #d2dfce;
+}
+
+/* CHARACTERS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: #1c2b1c;
+  border: 1px solid #3f7936;
+  border-radius: 10px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px #57cf3940;
+}
+
+.card .emoji {
+  font-size: 65px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: #87ed51;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c5d3c0;
+  line-height: 1.7;
+}
+
+/* GAME MODES */
+.modes {
+  background: #19291a;
+}
+
+.mode-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.mode {
+  background: #263b26;
+  padding: 30px;
+  border-left: 5px solid #7ee64c;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.mode:hover {
+  transform: translateX(5px);
+}
+
+.mode h3 {
+  color: #8cf052;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.mode p {
+  color: #d2dfce;
+  line-height: 1.8;
+}
+
+/* WORLDS */
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.world {
+  background: #1c2b1c;
+  padding: 35px 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 4px solid #70d943;
+}
+
+.world h3 {
+  color: #8cf052;
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.world p {
+  color: #c5d3c0;
+  line-height: 1.7;
+}
+
+.world .emoji {
+  font-size: 55px;
+}
+
+/* ABOUT */
+.about {
+  background: #19291a;
+  text-align: center;
+}
+
+.about p {
+  max-width: 800px;
+  margin: auto;
+  color: #c5d3c0;
+  font-size: 17px;
+  line-height: 2;
+}
+
+/* FOOTER */
+footer {
+  background: #091109;
+  padding: 35px 15px;
+  text-align: center;
+  color: #8fa78a;
+  line-height: 2;
+}
+
+footer span {
+  color: #80e64b;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .worlds {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 550px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .cards,
+  .mode-box,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 450px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">MINECRAFT WORLD</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#characters">Characters</a>
+    <a href="#modes">Modes</a>
+    <a href="#statistics">Statistics</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <h1>WELCOME TO MINECRAFT</h1>
+
+  <p>
+    Explore the world. Build your dream.
+    Create your own adventure!
+  </p>
+
+  <a href="#characters" class="btn">
+    EXPLORE WORLD
+  </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="title">ABOUT MINECRAFT</h2>
+
+  <p class="description">
+    Minecraft — bu ochiq dunyoga ega mashhur
+    kompyuter o‘yini. Unda o‘yinchilar bloklardan
+    uylar, shaharlar va turli inshootlar qurishlari
+    mumkin. Siz yangi joylarni kashf qilishingiz,
+    resurslar yig‘ishingiz va turli maxluqlar bilan
+    uchrashishingiz mumkin. Minecraft ijodkorlik,
+    tasavvur va sarguzasht olamidir!
+  </p>
+</section>
+
+<!-- STATISTICS -->
+<section class="statistics" id="statistics">
+  <h2 class="title">MINECRAFT STATISTICS</h2>
+
+  <div class="stats-grid">
+
+    <div class="stat">
+      <h3>2011</h3>
+      <p>Rasmiy chiqarilgan yil</p>
+    </div>
+
+    <div class="stat">
+      <h3>3</h3>
+      <p>Asosiy o‘lchamlar</p>
+    </div>
+
+    <div class="stat">
+      <h3>4</h3>
+      <p>Asosiy o‘yin rejimlari</p>
+    </div>
+
+    <div class="stat">
+      <h3>∞</h3>
+      <p>Ijodkorlik imkoniyatlari</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <h2 class="title">MINECRAFT CHARACTERS</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🧑🏻</div>
+      <h3>STEVE</h3>
+      <p>Minecraftning mashhur qahramoni.
+      U dunyoni kashf etadi va qurilish bilan shug‘ullanadi.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👩🏻</div>
+      <h3>ALEX</h3>
+      <p>Steve kabi Minecraft olamidagi
+      mashhur o‘ynaladigan qahramon.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💚</div>
+      <h3>CREEPER</h3>
+      <p>O‘yinchilarga yaqinlashib portlaydigan
+      xavfli mob.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧟</div>
+      <h3>ZOMBIE</h3>
+      <p>Tunda paydo bo‘ladigan va o‘yinchiga
+      hujum qiladigan maxluq.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👾</div>
+      <h3>ENDERMAN</h3>
+      <p>Teleportatsiya qila oladigan
+      sirli maxluq.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🐉</div>
+      <h3>ENDER DRAGON</h3>
+      <p>The End dunyosidagi mashhur
+      kuchli ajdarho.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- GAME MODES -->
+<section class="modes" id="modes">
+  <h2 class="title">GAME MODES</h2>
+
+  <div class="mode-box">
+
+    <div class="mode">
+      <h3>SURVIVAL MODE</h3>
+      <p>
+        Resurs yig‘ing, ovqat toping,
+        uy quring va xavfli maxluqlardan
+        himoyalaning. Omon qolish uchun
+        harakat qiling!
+      </p>
+    </div>
+
+    <div class="mode">
+      <h3>CREATIVE MODE</h3>
+      <p>
+        Cheksiz qurilish imkoniyatlari!
+        Turli bloklardan uylar, shaharlar
+        va ulkan binolar yarating.
+      </p>
+    </div>
+
+    <div class="mode">
+      <h3>ADVENTURE MODE</h3>
+      <p>
+        Maxsus xaritalarni o‘rganing,
+        topshiriqlarni bajaring va
+        qiziqarli sarguzashtlarga chiqing.
+      </p>
+    </div>
+
+    <div class="mode">
+      <h3>SPECTATOR MODE</h3>
+      <p>
+        O‘yin dunyosini erkin tomosha qiling.
+        Bloklarga xalaqit bermasdan
+        dunyoni kuzating.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORLDS -->
+<section>
+  <h2 class="title">EXPLORE THE WORLDS</h2>
+
+  <div class="worlds">
+
+    <div class="world">
+      <div class="emoji">🌳</div>
+      <h3>OVERWORLD</h3>
+      <p>Oddiy Minecraft dunyosi.
+      Bu yerda tog‘lar, o‘rmonlar va okeanlar mavjud.</p>
+    </div>
+
+    <div class="world">
+      <div class="emoji">🔥</div>
+      <h3>NETHER</h3>
+      <p>Lavalar, olov va xavfli maxluqlarga
+      to‘la sirli o‘lcham.</p>
+    </div>
+
+    <div class="world">
+      <div class="emoji">🐉</div>
+      <h3>THE END</h3>
+      <p>Ender Dragon yashaydigan
+      sirli va g‘aroyib o‘lcham.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2><span>MINECRAFT WORLD</span></h2>
+  <p>Created by Ikrom</p>
+  <p>© 2026 All Rights Reserved</p>
+  <p>Build Your World. Live Your Adventure!</p>
+</footer>
+
+</body>
+</html>
